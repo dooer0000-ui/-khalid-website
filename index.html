@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>خالد علي محمد ياسر</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 { color: #2c3e50; }
+    p { color: #555; font-size: 18px; }
+    input {
+      padding: 10px;
+      width: 250px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button:hover { background-color: #2980b9; }
+    #messages { margin-top: 20px; text-align: left; display: inline-block; max-width: 400px; }
+    .message { background-color: #e1ecf4; padding: 8px; margin: 5px 0; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>مرحبا بكم في موقع خالد علي محمد ياسر!</h1>
+  <p>اكتب رسالة وسيتم عرضها أسفل الزر:</p>
+
+  <input type="text" id="userMessage" placeholder="اكتب رسالتك هنا">
+  <br>
+  <button onclick="addMessage()">أرسل</button>
+
+  <div id="messages"></div>
+
+  <script>
+    function addMessage() {
+      const input = document.getElementById('userMessage');
+      const messageText = input.value.trim();
+      if(messageText === "") {
+        alert("الرجاء كتابة رسالة!");
+        return;
+      }
+      const messagesDiv = document.getElementById('messages');
+      const newMessage = document.createElement('div');
+      newMessage.className = 'message';
+      newMessage.textContent = messageText;
+      messagesDiv.appendChild(newMessage);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
